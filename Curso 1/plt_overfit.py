@@ -96,7 +96,7 @@ def plot_decision_boundary_sklearn(x0r, x1r, predict, degree,  scaler = False):
                          np.arange(x1r[0], x1r[1], h))
 
     # Plot the decision boundary. For that, we will assign a color to each
-    # point in the mesh [x_min, m_max]x[y_min, y_max].
+    # point in the mesh [x_min, m_max]x[y_min, y_max]..
     points = np.c_[xx.ravel(), yy.ravel()]
     Xm = map_feature(points[:, 0], points[:, 1],degree)
     if scaler:

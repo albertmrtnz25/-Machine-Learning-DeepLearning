@@ -4,7 +4,7 @@ lab_utils_common
    used by all the labs in this week.
    by contrast, specific, large plotting routines will be in separate files
    and are generally imported into the week where they are used.
-   those files will import this file
+   those files will import this file.
 """
 import copy
 import math
@@ -69,11 +69,11 @@ def compute_cost_logistic(X, y, w, b, lambda_=0, safe=False):
     m,n = X.shape
     cost = 0.0
     for i in range(m):
-        z_i    = np.dot(X[i],w) + b                                             #(n,)(n,) or (n,) ()
+        z_i    = np.dot(X[i],w) + b       #(n,)(n,) or (n,) ()
         if safe:  #avoids overflows
             cost += -(y[i] * z_i ) + log_1pexp(z_i)
         else:
-            f_wb_i = sigmoid(z_i)                                                   #(n,)
+            f_wb_i = sigmoid(z_i)         #(n,)
             cost  += -y[i] * np.log(f_wb_i) - (1 - y[i]) * np.log(1 - f_wb_i)       # scalar
     cost = cost/m
 
@@ -116,26 +116,26 @@ def compute_cost_matrix(X, y, w, b, logistic=False, lambda_=0, safe=True):
       total_cost: (scalar)                cost
     """
     m = X.shape[0]
-    y = y.reshape(-1,1)             # ensure 2D
-    w = w.reshape(-1,1)             # ensure 2D
+    y = y.reshape(-1,1)     # ensure 2D
+    w = w.reshape(-1,1)   # ensure 2D
     if logistic:
         if safe:  #safe from overflow
-            z = X @ w + b                                                           #(m,n)(n,1)=(m,1)
+            z = X @ w + b          #(m,n)(n,1)=(m,1)
             cost = -(y * z) + log_1pexp(z)
-            cost = np.sum(cost)/m                                                   # (scalar)
+            cost = np.sum(cost)/m     # (scalar)
         else:
-            f    = sigmoid(X @ w + b)                                               # (m,n)(n,1) = (m,1)
+            f    = sigmoid(X @ w + b)  # (m,n)(n,1) = (m,1)
             cost = (1/m)*(np.dot(-y.T, np.log(f)) - np.dot((1-y).T, np.log(1-f)))   # (1,m)(m,1) = (1,1)
-            cost = cost[0,0]                                                        # scalar
+            cost = cost[0,0] # scalar
     else:
-        f    = X @ w + b                                                        # (m,n)(n,1) = (m,1)
-        cost = (1/(2*m)) * np.sum((f - y)**2)                                   # scalar
+        f    = X @ w + b     # (m,n)(n,1) = (m,1)
+        cost = (1/(2*m)) * np.sum((f - y)**2)   # scalar
 
-    reg_cost = (lambda_/(2*m)) * np.sum(w**2)                                   # scalar
+    reg_cost = (lambda_/(2*m)) * np.sum(w**2)    # scalar
 
-    total_cost = cost + reg_cost                                                # scalar
+    total_cost = cost + reg_cost   # scalar
 
-    return total_cost                                                           # scalar
+    return total_cost   # scalar
 
 def compute_gradient_matrix(X, y, w, b, logistic=False, lambda_=0):
     """
