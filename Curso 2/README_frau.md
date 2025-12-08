@@ -32,6 +32,3 @@ Nuestro modelo XGBoost ajustado logra un equilibrio mucho más efectivo.
 ### 3. Importancia de las Variables
 Al contrario que una Red Neuronal, XGBoost nos permite ver qué variables delatan el fraude (por ejemplo, transacciones de alto valor o en horarios extraños).
 
----
-**Autor:** Alberto Martínez  
-*Físico & Ingeniero de Machine Learning en formación.*
